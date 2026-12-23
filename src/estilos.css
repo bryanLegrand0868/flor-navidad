@@ -1,0 +1,59 @@
+@font-face { font-family: Titulo; src: url(@fontsource/cinzel-decorative/files/cinzel-decorative-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: Medieval; src: url(@fontsource/fondamento/files/fondamento-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Firma; src: url(@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2) format('woff2'); }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: #0b1a2b; overflow: hidden; -webkit-text-size-adjust: 100%; }
+body > canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+body.flor { background: #070306; }
+#msg { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: #f594b1; font: 28px Georgia, serif; pointer-events: none; }
+
+#fondo { position: fixed; inset: 0; background: linear-gradient(#0b1a2b, #1b3a57 70%, #41607c); transition: opacity .9s; }
+.paisaje { position: absolute; left: 0; bottom: 0; width: 100%; height: max(46%, 300px); }
+#nieve { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.vista { position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; transition: opacity .9s; }
+.sale { opacity: 0; pointer-events: none; }
+
+/* ---- antes de tiempo ---- */
+#espera { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 26px; padding: 20px 16px max(30vh, 210px); }
+.corazon { position: relative; width: min(100%, 430px, 50vh); min-width: 290px; flex: none; animation: latido 2.4s ease-in-out infinite; }
+.corazon svg { display: block; width: 100%; filter: drop-shadow(0 12px 24px #0008); }
+.corazon p { position: absolute; left: 15%; right: 15%; top: 19%; height: 46%; margin: 0; display: grid; place-items: center; text-align: center;
+  font: clamp(19px, 5.9vw, 26px)/1.25 Medieval, Georgia, serif; color: #fff3dc; text-wrap: balance; }
+@keyframes latido { 0%, 30%, 100% { transform: scale(1); } 10% { transform: scale(1.035); } 20% { transform: scale(1.01); } }
+#contador { display: flex; gap: 8px; color: #fff3dc; font-family: Medieval, Georgia, serif; text-align: center; }
+#contador div { width: 72px; padding: 8px 0 7px; border-radius: 10px; background: #0b1a2bd9; border: 1px solid #e9c46a; }
+#contador b { display: block; font-size: 30px; line-height: 1.1; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
+#contador span { font-size: 15px; color: #f0d796; }
+
+/* ---- la carta ---- */
+.rollo { width: min(100% - 20px, 660px); margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 0 max(40px, env(safe-area-inset-bottom)); }
+.vara { position: relative; z-index: 1; height: 30px; border-radius: 15px; background: linear-gradient(#f6e3b5, #dcb877 45%, #a87b3d 80%, #7c5524); box-shadow: 0 5px 10px #0006; }
+.vara::before, .vara::after { content: ''; position: absolute; top: 3px; width: 13px; height: 24px; border-radius: 6px; background: linear-gradient(#d2435a, #8d1329 60%, #5c0a19); }
+.vara::before { left: -5px; } .vara::after { right: -5px; }
+.pergamino { position: relative; margin: -8px 12px; padding: 34px clamp(20px, 6vw, 58px) 40px; color: #40240f; text-align: center;
+  background:
+    linear-gradient(90deg, #8a5a2166, #0000 9%, #0000 91%, #8a5a2166),
+    radial-gradient(circle at 18% 22%, #b9853a33, #0000 34%), radial-gradient(circle at 84% 64%, #b9853a2e, #0000 38%), radial-gradient(circle at 30% 90%, #9c6a2a2e, #0000 30%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .32 0 0 0 0 .12 0 0 0 .55 -.14'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #f3e0b4;
+  animation: desenrolla 1.8s cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes desenrolla { from { max-height: 60px; overflow: hidden; } to { max-height: 2600px; overflow: hidden; } }
+.acebo { width: 104px; display: block; margin: 0 auto 6px; }
+.acebo.pie { width: 76px; margin: 30px auto 0; }
+h1 { margin: 0; font: 700 clamp(21px, 6.3vw, 36px)/1.2 Titulo, Georgia, serif; color: #1f5a3a; }
+h1 span { display: block; font-size: 1.36em; color: #a3152f; white-space: nowrap; }
+.filete { width: min(78%, 300px); margin: 14px 0 6px; }
+#texto { text-align: left; font: clamp(19px, 5vw, 22px)/1.55 Medieval, Georgia, serif; }
+#texto p { margin: 0 0 1.05em; }
+#texto p:first-child::first-letter { float: left; font: 700 3.5em/.8 Titulo, Georgia, serif; color: #a3152f; padding: .08em .04em 0 0; }
+#firma { margin: 26px 0 8px; font: clamp(30px, 8.4vw, 42px)/1.15 Firma, cursive; color: #a3152f; text-wrap: balance; }
+#despedida { margin: 0 0 28px; font: clamp(21px, 5.6vw, 26px)/1.3 Medieval, Georgia, serif; color: #1f5a3a; }
+#abrir { appearance: none; cursor: pointer; padding: 15px 30px; border-radius: 999px; border: 2px solid #e9c46a; color: #fff3dc; font: 700 clamp(17px, 4.6vw, 21px)/1.2 Titulo, Georgia, serif;
+  background: linear-gradient(#bd2540, #8d1329); box-shadow: 0 0 0 4px #8d1329, 0 8px 18px #40240f66; }
+#abrir:active { transform: translateY(2px); }
+#abrir:focus-visible { outline: 3px solid #1f5a3a; outline-offset: 7px; }
+
+@media (prefers-reduced-motion: reduce) { .corazon, .pergamino { animation: none; } }

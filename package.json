@@ -3,7 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite --host", "build": "vite build" },
-  "dependencies": { "@fontsource/cormorant-garamond": "^5.0.0", "gsap": "^3.15.1", "three": "^0.169.0" },
-  "devDependencies": { "vite": "^5.4.21", "vite-plugin-singlefile": "^2.3.4" }
+  "scripts": {
+    "dev": "vite --host --mode previa",
+    "build": "vite build",
+    "previa": "vite build --mode previa"
+  },
+  "dependencies": {
+    "@fontsource/cinzel-decorative": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.0.0",
+    "@fontsource/fondamento": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "gsap": "^3.15.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
 }

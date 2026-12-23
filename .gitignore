@@ -1,4 +1,7 @@
 node_modules/
 dist/
+dist-previa/
 /flor-navidad.html
+/vista-previa.html
+/carta.txt
 /qr-*
